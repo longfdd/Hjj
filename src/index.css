@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b121e;
+    color: #f4f1ea;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@keyframes hint-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(217, 155, 56, 0);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 3px rgba(217, 155, 56, 0.75);
+  }
+}
+
+@keyframes float-score {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.92);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(0.96);
+  }
+}
+
+@keyframes invalid-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes prism-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-hint-pulse {
+  animation: hint-pulse 1.35s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-float-score {
+  animation: float-score 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-invalid-shake {
+  animation: invalid-shake 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-prism-spin {
+  animation: prism-spin 16s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hint-pulse,
+  .animate-float-score,
+  .animate-invalid-shake,
+  .animate-prism-spin {
+    animation: none !important;
+  }
+}

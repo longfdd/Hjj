@@ -1,0 +1,6 @@
+{
+  "name": "Relic Cascade",
+  "description": "A tactile lapidary Match-3 puzzle game featuring faceted gemstones, chain-reaction power-ups, campaign stages, and a high-resolution custom artwork studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
